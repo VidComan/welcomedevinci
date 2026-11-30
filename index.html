@@ -3,318 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2a1233">
-<title>Date Masters</title>
-<meta name="description" content="Booster d'idées de dates">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Date Masters">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Welcome Devinci – Guide étudiants internationaux</title>
 <style>
-:root{--bg:#f6eefb;--bg2:#ead9f5;--ink:#2a1233;--mut:#7b6188;--card:#fff;--line:#e2cdf0;--acc:#e0357a;--gold:#f5b942;--shadow:0 10px 30px rgba(80,20,100,.18);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0b26;--bg2:#2e1240;--ink:#fbeefe;--mut:#b595c4;--card:#3a1a4d;--line:#51276b;--shadow:0 10px 30px rgba(0,0,0,.45)}}
-:root[data-theme="dark"]{--bg:#1d0b26;--bg2:#2e1240;--ink:#fbeefe;--mut:#b595c4;--card:#3a1a4d;--line:#51276b;--shadow:0 10px 30px rgba(0,0,0,.45)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
-body{background:radial-gradient(120% 70% at 50% 0%,var(--bg2),var(--bg));color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;overflow:hidden}
-#app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative}
-h1{font-family:'Bagel Fat One','Bricolage Grotesque',sans-serif;font-weight:400;font-size:28px;margin:0;letter-spacing:.5px;background:linear-gradient(90deg,var(--acc),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-header{padding:14px 20px 4px;display:flex;justify-content:space-between;align-items:center}
-.sub{font-size:13px;color:var(--mut)}
-main{flex:1;min-height:0;position:relative}
-.view{position:absolute;inset:0;display:none;overflow-y:auto;padding:8px 20px 20px}
-.view.on{display:block}
-#v-boost.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden}
-nav{display:flex;gap:6px;padding:8px 16px 12px;background:var(--bg);border-top:1px solid var(--line)}
-nav button{flex:1;border:0;background:none;color:var(--mut);font:600 14px 'Bricolage Grotesque',sans-serif;padding:10px;border-radius:14px;cursor:pointer}
-nav button.on{background:var(--card);color:var(--acc);box-shadow:var(--shadow)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-
-/* booster */
-.stage{position:relative;width:230px;height:320px;perspective:900px;touch-action:none;--rc:#c9a0ff;--g:rgba(170,110,255,.55)}
-.rays{position:absolute;left:50%;top:50%;width:780px;height:780px;margin:-390px 0 0 -390px;pointer-events:none;background:repeating-conic-gradient(var(--rc) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 66%);mask:radial-gradient(circle,#000 0,transparent 66%);opacity:0;transform:scale(.3);transition:opacity .8s,transform 1.2s;animation:spin 16s linear infinite}
-.rays.on{opacity:.6;transform:scale(1)}
-.pack{position:absolute;inset:0;cursor:pointer;animation:float 3.2s ease-in-out infinite}
-.pack.charge{animation:charge var(--dur,1100ms) cubic-bezier(.5,0,.9,.5) forwards}
-.pack.gone{animation:none;opacity:0;transform:translateY(60px) scale(.9);transition:.5s}
-.foil,.pack .top{position:absolute;inset:0;border-radius:18px;background:linear-gradient(115deg,#ff4f9a,#ffb347 28%,#5be3c4 55%,#7a6bff 80%,#ff4f9a);background-size:250% 250%;animation:sheen 5s linear infinite;box-shadow:var(--shadow)}
-.foil{clip-path:polygon(0 17%,10% 20%,20% 16%,30% 20%,40% 16%,50% 20%,60% 16%,70% 20%,80% 16%,90% 20%,100% 17%,100% 100%,0 100%)}
-.pack .top{clip-path:polygon(0 0,100% 0,100% 17%,90% 20%,80% 16%,70% 20%,60% 16%,50% 20%,40% 16%,30% 20%,20% 16%,10% 20%,0 17%);transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.7,.4,1),opacity .7s}
-.pack.tear .top{transform:translate(90px,-190px) rotate(40deg);opacity:0}
-/* effet d'enchantement façon Minecraft */
-.glint,.foil::after,.pack .top::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;background-image:linear-gradient(45deg,transparent 0 20%,var(--g) 20% 32%,transparent 32% 70%,var(--g) 70% 82%,transparent 82%),linear-gradient(-45deg,transparent 0 12%,var(--g) 12% 22%,transparent 22% 50%,transparent 50% 62%,var(--g) 62% 72%,transparent 72%);background-size:72px 72px,96px 96px;animation:glint 4s linear infinite}
-.glint{opacity:.55}
-.foil::after,.pack .top::after{opacity:.3}
-.label{position:absolute;inset:26% 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(60,0,60,.5);pointer-events:none}
-.label b{font:400 34px/1 'Bagel Fat One',sans-serif;transform:rotate(-6deg)}
-.label span{font-size:46px;margin-top:10px}
-.label i{font-style:normal;font-size:13px;margin-top:10px;opacity:.95}
-.flash{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#fff,var(--fc,#fff) 40%,transparent 75%)}
-.flash.go{animation:flash .9s ease-out}
-.ring{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:5px solid var(--rc);pointer-events:none;animation:ring .9s ease-out forwards}
-.spark{position:absolute;left:50%;top:50%;border-radius:2px;pointer-events:none;animation:fly 1.1s cubic-bezier(.1,.8,.3,1) forwards}
-.card{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(80px) scale(.3) rotateY(180deg);opacity:0;transition:transform 1s cubic-bezier(.2,1.3,.3,1),opacity .4s}
-.card.show{opacity:1;transform:none}
-.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;animation:bob 3.4s ease-in-out infinite}
-.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow);isolation:isolate}
-.front{background:linear-gradient(160deg,#2a1240,#4b1d66 60%,#2a1240);color:#fff;border:4px solid var(--rc);padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;transform:rotateY(180deg)}
-.card.flip .front{transform:rotateY(0)}
-.card.flip .back{transform:rotateY(-180deg)}
-.card[data-r="1"] .front{box-shadow:0 0 26px var(--rc)}
-.card[data-r="2"] .front{box-shadow:0 0 38px 4px var(--rc)}
-.card[data-r="3"] .front{animation:pulse 1.6s ease-in-out infinite}
-.back{background:linear-gradient(135deg,#6a4cff,#e0357a);display:flex;align-items:center;justify-content:center;font-size:64px;border:4px solid rgba(255,255,255,.35)}
-.holo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(circle at var(--mx,50%) var(--my,25%),rgba(255,255,255,.55),transparent 50%)}
-.card[data-r="2"] .holo,.card[data-r="3"] .holo{background:radial-gradient(circle at var(--mx,50%) var(--my,25%),rgba(255,255,255,.5),transparent 50%),linear-gradient(115deg,transparent 15%,rgba(255,60,160,.4) 30%,rgba(60,255,220,.4) 50%,rgba(255,230,60,.4) 70%,transparent 85%);background-size:auto,220% 220%;background-position:0 0,var(--mx,50%) var(--my,50%)}
-.front .cat{background:var(--cc);color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
-.front .em{font-size:60px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
-.front p{margin:0;font-size:19px;line-height:1.25;font-weight:700}
-.stars{font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--rc);text-transform:uppercase}
-.card.flip{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.card .front,.card .back{transition:transform .7s}
-.actions{display:flex;gap:10px;min-height:48px}
-.btn{border:0;border-radius:16px;padding:14px 20px;font:700 16px 'Bricolage Grotesque',sans-serif;cursor:pointer;background:linear-gradient(90deg,var(--acc),#ff7a45);color:#fff;box-shadow:var(--shadow)}
-.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.hint{font-size:14px;color:var(--mut);text-align:center;min-height:20px}
-.snd{border:0;background:var(--card);border-radius:12px;font-size:18px;padding:6px 10px;margin-left:8px;cursor:pointer}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#stars i{position:absolute;background:var(--gold);opacity:0;animation:tw 3s ease-in-out infinite}
-#app{z-index:1}
-#app.quake{animation:quake .55s}
-@keyframes charge{0%{transform:none;filter:brightness(1) drop-shadow(0 0 0 var(--rc))}15%{transform:rotate(-2deg) scale(1.02)}30%{transform:rotate(3deg) scale(1.04)}45%{transform:rotate(-4deg) scale(1.06);filter:brightness(1.3) drop-shadow(0 0 18px var(--rc))}60%{transform:rotate(5deg) scale(1.08)}75%{transform:rotate(-6deg) scale(1.11);filter:brightness(1.6) drop-shadow(0 0 32px var(--rc))}90%{transform:rotate(7deg) scale(1.14)}100%{transform:rotate(0) scale(1.18);filter:brightness(2.2) drop-shadow(0 0 50px var(--rc))}}
-@keyframes glint{to{background-position:72px 72px,-96px 96px}}
-@keyframes spin{to{rotate:360deg}}
-@keyframes bob{50%{translate:0 -8px}}
-@keyframes pulse{50%{box-shadow:0 0 70px 12px var(--rc)}0%,100%{box-shadow:0 0 40px 6px var(--rc)}}
-@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(3.4);opacity:0}}
-@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.1);opacity:0}}
-@keyframes quake{0%,100%{transform:none}20%{transform:translate(calc(var(--q) * -1),var(--q))}40%{transform:translate(var(--q),calc(var(--q) * -1))}60%{transform:translate(calc(var(--q) * -.6),calc(var(--q) * .6))}80%{transform:translate(calc(var(--q) * .5),0)}}
-@keyframes tw{50%{opacity:.7;transform:scale(1.6) rotate(45deg)}}
-
-/* collection */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 13px 'Bricolage Grotesque',sans-serif;cursor:pointer}
-.chip.on{background:var(--cc,var(--acc));border-color:transparent;color:#fff}
-.add{display:flex;flex-direction:column;gap:8px;background:var(--card);padding:14px;border-radius:18px;margin-bottom:14px;border:1px solid var(--line)}
-.add input,.add select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px 'Bricolage Grotesque',sans-serif}
-.row{display:flex;gap:8px}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-li{display:flex;align-items:center;gap:10px;background:var(--card);border-left:5px solid var(--cc);border-radius:14px;padding:10px 12px;font-size:15px}
-li .t{flex:1}
-li.done .t{text-decoration:line-through;opacity:.5}
-li button{border:0;background:none;font-size:20px;cursor:pointer;color:var(--mut);padding:6px}
-.empty{text-align:center;color:var(--mut);padding:30px 0}
-
-@keyframes float{50%{transform:translateY(-10px) rotate(1.5deg)}}
-@keyframes sheen{to{background-position:250% 250%}}
-@keyframes shake{0%,100%{transform:none}10%{transform:rotate(-4deg)}20%{transform:rotate(5deg) scale(1.03)}30%{transform:rotate(-6deg)}40%{transform:rotate(7deg) scale(1.06)}55%{transform:rotate(-8deg)}70%{transform:rotate(9deg) scale(1.09)}85%{transform:rotate(-9deg) scale(1.1)}}
-@keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
-@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
-
-.actions .btn{padding:14px 16px}
-.sharebtn{width:52px;padding:14px 0!important}
-.mood{width:100%;justify-content:flex-start;padding:0 0 4px;margin:-6px 0 0}
-.stats{display:flex;gap:8px;margin-bottom:12px}
-.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}
-.stat b{display:block;font:400 24px 'Bagel Fat One',sans-serif;background:linear-gradient(90deg,var(--acc),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{font-size:11px;color:var(--mut)}
-.tools{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-li .t{cursor:text}
-li small{display:block;font-size:11px;color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw}
-.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{background:none;border:0;color:var(--gold);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+:root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d22;--mut:#6b6b76;--ac:#d6336c;--ac2:#fde8ef;--bd:#e5e3dd;--ok:#2f9e6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151a;--card:#1f1f26;--tx:#f0eff4;--mut:#9d9dab;--ac:#ff6b9a;--ac2:#3a2230;--bd:#2d2d37;--ok:#5ccf9c}}
+:root[data-theme="dark"]{--bg:#15151a;--card:#1f1f26;--tx:#f0eff4;--mut:#9d9dab;--ac:#ff6b9a;--ac2:#3a2230;--bd:#2d2d37;--ok:#5ccf9c}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:80px}
+main{max-width:720px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#d6336c,#7048e8);color:#fff;padding:22px 16px 26px}
+header .in{max-width:720px;margin:0 auto}
+header h1{margin:0;font-size:1.5rem}
+header p{margin:4px 0 0;opacity:.9;font-size:.9rem}
+.tag{display:inline-block;background:rgba(255,255,255,.2);padding:2px 10px;border-radius:99px;font-size:.75rem;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.mut{color:var(--mut);font-size:.88rem}
+.proto{background:var(--ac2);border:1px dashed var(--ac);border-radius:10px;padding:8px 12px;font-size:.82rem;margin:12px 0}
+h2{font-size:1.2rem;margin:18px 0 4px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:.7rem;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:1.3rem}
+nav button.on{color:var(--ac);font-weight:600}
+.sec{display:none}.sec.on{display:block}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:8px 0;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details p,details ul{margin:8px 0 2px;font-size:.92rem}
+details ul{padding-left:20px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:99px;padding:7px 16px;font:inherit;font-size:.85rem;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:4px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{height:10px;background:var(--bd);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+label.ck{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd);cursor:pointer;font-size:.93rem}
+label.ck:last-child{border:0}
+label.ck input{accent-color:var(--ac);width:18px;height:18px;flex:none;margin-top:2px}
+.sos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.sos a{background:var(--ac2);color:var(--tx);border-radius:10px;padding:8px 10px;text-decoration:none;font-size:.85rem}
+.sos b{display:block;font-size:1.2rem;color:var(--ac)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:none}
+.pr{display:flex;gap:12px;align-items:center}
+.pr .b{flex:1;min-width:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.on{display:flex}
+.chat{background:var(--card);width:100%;max-width:720px;border-radius:18px 18px 0 0;padding:14px;max-height:80vh;display:flex;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.msgs{overflow:auto;flex:1;min-height:160px;display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.m{max-width:80%;padding:7px 12px;border-radius:14px;font-size:.9rem;background:var(--bg)}
+.m.me{align-self:flex-end;background:var(--ac);color:#fff}
+.chat form{display:flex;gap:8px}
+.chat input{flex:1;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;padding:8px 14px;font:inherit}
+.sheet{background:var(--card);width:100%;max-width:720px;border-radius:18px 18px 0 0;padding:16px;max-height:90vh;overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.f{display:block;width:100%;margin:4px 0 10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px 12px;font:inherit}
+.steps{margin-top:10px;border-top:1px solid var(--bd);padding-top:8px;font-size:.88rem}
+.st{display:flex;gap:4px;margin:6px 0}.st i{flex:1;height:6px;border-radius:9px;background:var(--bd)}.st i.on{background:var(--ok)}
+.ask{display:flex;gap:8px;margin:10px 0}.ask input{flex:1;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:10px 16px;font:inherit}
+.think{color:var(--mut);font-size:.88rem;animation:pl 1s infinite}@keyframes pl{50%{opacity:.4}}
+.uq{background:var(--ac);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 14px;margin:12px 0 4px auto;max-width:85%;width:fit-content}
+:root{--bg:#FBF6EC;--card:#FFFDF8;--tx:#0B2A47;--mut:#5B6E82;--ac:#0D3B66;--ac2:#C6E0FF;--bd:#EBE2CF;--ok:#2E8B6E;--warm:#F2A65A;--onac:#fff;--sh:0 4px 14px rgba(13,59,102,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081A2C;--card:#0F2842;--tx:#EEF4FB;--mut:#9FB4CA;--ac:#8EC1FF;--ac2:#173A5E;--bd:#1D3B5A;--ok:#5CCF9C;--warm:#F2B578;--onac:#081A2C;--sh:0 4px 14px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--bg:#081A2C;--card:#0F2842;--tx:#EEF4FB;--mut:#9FB4CA;--ac:#8EC1FF;--ac2:#173A5E;--bd:#1D3B5A;--ok:#5CCF9C;--warm:#F2B578;--onac:#081A2C;--sh:0 4px 14px rgba(0,0,0,.3)}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1rem;transition:background .3s}
+h2{color:var(--ac);font-weight:800}
+header{background:linear-gradient(145deg,#0D3B66 0%,#1B5E9B 100%);color:#fff;border-radius:0 0 28px 28px;padding:26px 18px 34px}
+header .in{position:relative}header h1{font-size:1.7rem;font-weight:800;padding-right:50px}
+.tag{background:rgba(198,224,255,.25)}
+.gear{position:absolute;right:0;top:-4px;background:rgba(255,255,255,.18);border:0;border-radius:50%;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+.card{border-radius:20px;box-shadow:var(--sh);padding:16px 18px}
+details{border-radius:16px;box-shadow:var(--sh)}details summary{min-height:32px}
+.btn{color:var(--onac);min-height:40px;padding:8px 18px;font-weight:700;transition:transform .15s}.btn:active{transform:scale(.96)}
+.btn.alt{color:var(--ac)}.btn.done{color:#fff}.chip.on{color:var(--onac)}.m.me,.uq{color:var(--onac)}
+.proto{background:var(--ac2);border-color:var(--ac);color:var(--tx)}
+.sos a{background:var(--ac2)}.sos b{color:var(--ac)}.av{background:var(--ac2)}
+nav{border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(13,59,102,.12)}
+nav button{font-weight:600;border-radius:14px;margin:0 2px;transition:background .2s}nav button.on{background:var(--ac2);color:var(--ac)}
+.sec.on{animation:fi .35s ease}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.calm,.calm *{animation:none!important;transition:none!important}
+.hero{background:var(--ac2);border:0}.hero h3{font-size:1.15rem}
+.stats{display:flex;gap:10px;margin:8px 0}.stats div{flex:1;background:var(--bg);border-radius:14px;padding:8px;text-align:center;font-size:.8rem;color:var(--mut)}.stats b{display:block;font-size:1.4rem;color:var(--ac)}
+.faces{font-size:1.5rem;letter-spacing:2px;margin-bottom:6px}
+.badge{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:700}
+.seg{display:flex;gap:6px;margin:4px 0 12px}.seg button{flex:1;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:9px 6px;font:inherit;font-size:.85rem;cursor:pointer}.seg button.on{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:700}.seg button:disabled{opacity:.5}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}.tg input{width:22px;height:22px;accent-color:var(--ac)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ac);color:var(--onac);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:20;font-weight:700;font-size:.9rem;box-shadow:var(--sh);white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}
+.bar i{background:linear-gradient(90deg,var(--ac),var(--warm))}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="stars"></div>
-<div class="flash" id="flash"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="app">
-  <header><h1>Date Masters</h1><div style="display:flex;align-items:center"><span class="sub" id="count"></span><button class="snd" id="snd" aria-label="Son">🔊</button></div></header>
-  <main>
-    <section class="view on" id="v-boost">
-      <div class="stage" id="stage">
-        <div class="rays" id="rays"></div>
-        <div class="card" id="card" aria-live="polite">
-          <div class="tilt">
-            <div class="face back">💘<i class="glint"></i></div>
-            <div class="face front"><span class="cat" id="ccat"></span><span class="em" id="cem"></span><p id="ctxt"></p><span class="stars" id="crar"></span><i class="glint"></i><i class="holo"></i></div>
-          </div>
-        </div>
-        <div class="pack" id="pack" role="button" tabindex="0" aria-label="Ouvrir le booster">
-          <div class="foil"></div>
-          <div class="label"><b>DATE<br>MASTERS</b><span>💘</span><i>Booster d'idées</i></div>
-          <div class="top"></div>
-        </div>
-      </div>
-      <div class="hint" id="hint">Touche le booster pour l'ouvrir</div>
-      <div class="actions" id="actions"></div>
-      <div class="chips mood" id="mood" aria-label="Filtrer les catégories du booster"></div>
-    </section>
-    <section class="view" id="v-coll">
-      <div class="stats" id="stats"></div>
-      <div class="tools"><button class="chip" id="shareList">📤 Partager mes idées</button><button class="chip" id="importList">📥 Importer</button><button class="chip" id="resetDone">↺ Tout remettre à tenter</button></div>
-      <div class="add">
-        <input id="newT" placeholder="Ta nouvelle idée de date…" maxlength="90">
-        <div class="row"><select id="newC"></select><button class="btn" id="addBtn">Ajouter</button></div>
-      </div>
-      <div class="chips" id="chips"></div>
-      <ul id="list"></ul>
-    </section>
-  </main>
-  <nav>
-    <button class="on" data-v="boost">Booster</button>
-    <button data-v="coll">Mes idées</button>
-  </nav>
-</div>
+<header><div class="in"><button class="gear" onclick="openSet()" aria-label="Paramètres">⚙️</button><span class="tag">Prototype · données simulées</span><h1 id="hello">Bienvenue 👋</h1><p>Ton semestre au Pôle Léonard de Vinci, on le démarre ensemble.</p></div></header>
+<main>
+
+<section class="sec on" id="home">
+  <div class="card hero" id="next"></div>
+  <div class="card"><h3>🎓 Ta promo, ce semestre</h3><div class="stats"><div><b>42</b>étudiants</div><div><b>18</b>pays</div><div><b>6</b>assos</div></div><div class="faces">🇧🇷🇯🇵🇫🇷🇲🇽🇩🇪🇨🇦🇪🇸🇮🇹</div><p class="mut" style="margin:0 0 10px">Tu n’es pas seul·e : ils sont tous arrivés comme toi.</p><button class="btn alt" onclick="go('meet')">Rencontrer la promo</button></div>
+  <div class="card row"><div><b>🍕 Cette semaine : Welcome Party</b><div class="mut">Vendredi 19h · Foyer étudiant</div></div><button class="btn alt" id="rsvp" onclick="rsvp()">Je viens</button></div>
+  <div class="proto">⚠️ Prototype : contacts, annonces, associations et profils sont fictifs. Les infos légales sont générales : à vérifier sur les sites officiels avant toute démarche.</div>
+  <div class="card"><h3>✅ Ma checklist d’arrivée</h3>
+    <div class="bar"><i id="pbar"></i></div><div class="mut" id="ptxt"></div>
+    <div id="check"></div></div>
+  <div class="card"><h3>🚨 Numéros d’urgence</h3>
+    <div class="sos">
+      <a href="tel:112"><b>112</b>Urgence européenne</a><a href="tel:15"><b>15</b>SAMU</a>
+      <a href="tel:17"><b>17</b>Police</a><a href="tel:18"><b>18</b>Pompiers</a>
+      <a href="tel:3114"><b>3114</b>Prévention du suicide (24h/24)</a><a href="#" onclick="go('sante');return false"><b>🏫</b>Contacts de l’école</a>
+    </div></div>
+  <div class="card"><h3>📍 Le campus</h3><p class="mut" style="margin:0">Pôle Léonard de Vinci · Avenue Le Corbusier, Nanterre. Accès : RER A / ligne L / Tram selon ton logement (à compléter dans la vraie version avec un plan interactif).</p></div>
+</section>
+
+<section class="sec" id="logement">
+  <h2>🏠 Logement</h2><p class="mut">Trouver, financer et sécuriser ton logement en France.</p>
+  <details open><summary>Où chercher ?</summary><ul>
+    <li><b>Résidences étudiantes</b> privées (Studéa, Nexity Studéa, Student Factory…) : démarches simples, meublé, souvent proche du campus.</li>
+    <li><b>CROUS</b> : prioritaire pour les boursiers, places limitées pour les étudiants internationaux.</li>
+    <li><b>Colocation</b> : moins cher, bien pour s’intégrer (plateformes type Roomlala, Appartager, Leboncoin).</li>
+    <li><b>Résidences partenaires de l’école</b> : à confirmer auprès du service logement.</li></ul></details>
+  <details><summary>Le dossier et la caution</summary><p>Les propriétaires demandent souvent un garant résidant en France. Alternatives : <b>garantie Visale</b> (gratuite, d’Action Logement, pour certains étudiants et jeunes), garant international via un service dédié, ou caution bancaire (somme bloquée). Prépare : passeport, visa, certificat de scolarité, justificatifs de ressources.</p></details>
+  <details><summary>Les aides : APL (CAF)</summary><p>Les aides au logement de la CAF peuvent être accessibles aux étudiants étrangers en situation régulière, selon ton titre de séjour, ton loyer et tes ressources. Fais une simulation sur <b>caf.fr</b> dès que tu as ton bail. L’aide commence généralement le mois suivant l’entrée dans le logement.</p></details>
+  <details><summary>Assurance habitation et état des lieux</summary><ul><li>L’assurance habitation est <b>obligatoire</b> : à fournir à la remise des clés.</li><li>Fais un état des lieux d’entrée détaillé avec photos.</li><li>Préavis de départ : en général 1 mois pour un meublé.</li></ul></details>
+  <h2>🤝 Colocation solidaire</h2>
+  <p class="mut">Partage le logement d’un étudiant français volontaire : il t’aide pour tes démarches et pour la langue.</p>
+  <details><summary>Comment ça marche ? (modalités simulées)</summary><ul>
+   <li><b>Hôtes volontaires</b> : validés par l’école (entretien + charte signée).</li>
+   <li><b>Durée</b> : 4 à 6 mois, alignée sur ton semestre, avec 2 semaines d’essai.</li>
+   <li><b>Loyer</b> : part de 350 à 480 €/mois, charges comprises.</li>
+   <li><b>Caution</b> : 1 mois de loyer, ou garantie Visale.</li>
+   <li><b>Contrat</b> : bail de colocation ou sous-location avec accord écrit du propriétaire. Assurance habitation obligatoire.</li>
+   <li><b>Charte</b> : respect, ménage partagé, invités prévenus, calme après 22h, 1 repas d’échange par semaine.</li>
+   <li><b>Étapes</b> : demande → réponse de l’hôte → visio → validation du service logement → clés + état des lieux.</li>
+   <li><b>Médiation</b> : en cas de souci, le service logement intervient.</li></ul></details>
+  <div id="hosts"></div>
+  <h2>Annonces (simulées)</h2>
+  <div id="annonces"></div>
+</section>
+
+<section class="sec" id="sante">
+  <h2>🩺 Santé & administration</h2><p class="mut">Visa, sécurité sociale, banque, santé mentale.</p>
+  <details open><summary>Visa et titre de séjour</summary><p>Si tu viens avec un <b>visa long séjour valant titre de séjour (VLS-TS)</b>, tu dois le <b>valider en ligne</b> sur le site de l’administration (ANEF) dans les <b>3 mois</b> suivant ton arrivée. Les étudiants de l’UE/EEE n’ont pas besoin de visa. Garde toujours une copie de tes documents.</p></details>
+  <details><summary>Sécurité sociale et mutuelle</summary><ul>
+    <li>Étudiant hors UE : inscription à l’<b>assurance maladie</b> via le site officiel dédié aux étudiants internationaux (gratuite pour les étudiants).</li>
+    <li>Étudiant UE : tu peux utiliser ta <b>carte européenne d’assurance maladie (CEAM)</b>.</li>
+    <li>Une <b>mutuelle</b> complète le remboursement : souvent utile pour dentiste, optique, spécialistes.</li></ul></details>
+  <details><summary>Ouvrir un compte bancaire</summary><p>Banques traditionnelles ou néobanques : demande un RIB français (utile pour le loyer, l’APL, le téléphone). Documents usuels : passeport, justificatif de domicile, certificat de scolarité.</p></details>
+  <details><summary>Se soigner en pratique</summary><ul><li>Médecin généraliste : Doctolib pour prendre rendez-vous.</li><li>Pharmacie : croix verte, conseils gratuits.</li><li>Urgence vitale : 15 ou 112.</li></ul></details>
+  <details><summary>Santé mentale et soutien psychologique</summary><p>Se sentir seul ou submergé est normal en mobilité. Parle à ton référent, à un ami ou à un professionnel. En cas de détresse : <b>3114</b> (gratuit, 24h/24).</p></details>
+  <h2>Contacts de l’école (fictifs)</h2>
+  <div class="card"><b>Service des relations internationales</b><br><span class="mut">Camille Durand · international@exemple.fr · Bât. A, bureau 112 · Lun–Ven 9h–17h</span></div>
+  <div class="card"><b>Référent santé / handicap</b><br><span class="mut">Dr Karim Benali · sante@exemple.fr · Mar & jeu 10h–16h</span></div>
+  <div class="card"><b>Service logement</b><br><span class="mut">Julie Martin · logement@exemple.fr · +33 1 00 00 00 00</span></div>
+</section>
+
+<section class="sec" id="asso">
+  <h2>🎉 Vie associative</h2><p class="mut">Rejoins une asso pour te faire des amis et découvrir la France.</p>
+  <div class="chips" id="afilt"></div>
+  <div id="assos"></div>
+  <h2>Prochains événements (simulés)</h2>
+  <div class="card"><b>🍕 Welcome Party</b><div class="mut">Vendredi 19h · Foyer étudiant · par l’asso Internationale</div></div>
+  <div class="card"><b>🥐 Brunch franco-international</b><div class="mut">Dimanche 11h · Parc André Malraux, Nanterre</div></div>
+  <div class="card"><b>⚽ Tournoi de foot</b><div class="mut">Mercredi 18h · Gymnase du campus</div></div>
+</section>
+
+<section class="sec" id="meet">
+  <h2>🤝 Rencontres</h2><p class="mut">Trouve des étudiants avec qui échanger, réviser ou sortir.</p>
+  <div class="chips" id="mfilt"></div>
+  <div id="people"></div>
+</section>
+<section class="sec" id="ia">
+  <h2>✨ Assistant intelligent</h2><p class="mut">Pose ta question : l’assistant fouille la base de connaissances de l’app (démo simulée).</p>
+  <form class="ask" onsubmit="ask(event)"><input id="q" placeholder="Ex : comment valider mon visa ?" autocomplete="off"><button class="btn">Chercher</button></form>
+  <div class="chips" id="sugg"></div>
+  <div id="ans"></div>
+</section>
+</main>
+
+<div class="modal" id="cmodal"><div class="sheet">
+  <div class="row"><b id="ctitle"></b><button class="btn alt" onclick="closeCol()">Fermer</button></div>
+  <form onsubmit="submitCol(event)" style="margin-top:10px">
+   <label class="mut">Date d’arrivée</label><input class="f" type="date" id="carr" required>
+   <label class="mut">Durée</label><select class="f" id="cdur"><option>4 mois</option><option selected>5 mois</option><option>6 mois</option></select>
+   <label class="mut">Message à l’hôte</label><textarea class="f" id="cmsg" rows="3" placeholder="Présente-toi : études, langues, habitudes…"></textarea>
+   <label class="ck"><input type="checkbox" id="cch" required><span>J’ai lu et j’accepte la charte de colocation solidaire.</span></label>
+   <button class="btn" style="width:100%;margin-top:10px">Envoyer ma demande</button>
+  </form>
+</div></div>
+
+<div class="modal" id="modal"><div class="chat">
+  <div class="row"><b id="cname"></b><button class="btn alt" onclick="closeChat()">Fermer</button></div>
+  <div class="msgs" id="msgs"></div>
+  <form onsubmit="send(event)"><input id="inp" placeholder="Écris un message…" autocomplete="off"><button class="btn">Envoyer</button></form>
+</div></div>
+
+<div class="modal" id="smodal"><div class="sheet">
+ <div class="row"><h3 style="margin:0">⚙️ Paramètres</h3><button class="btn" onclick="closeSet()">OK</button></div>
+ <label class="mut" style="display:block;margin-top:12px">Ton prénom</label><input class="f" id="sname" placeholder="Comment on t’appelle ?" oninput="setv('name',this.value)">
+ <label class="mut">Apparence</label><div class="seg" id="stheme"></div>
+ <label class="mut">Taille du texte</label><div class="seg" id="ssize"></div>
+ <label class="tg"><span>Réduire les animations</span><input type="checkbox" id="scalm" onchange="setv('calm',this.checked)"></label>
+ <label class="tg"><span>Rappels (visa, APL…)</span><input type="checkbox" id="snot" onchange="setv('notif',this.checked)"></label>
+ <label class="mut" style="display:block;margin-top:10px">Langue</label><div class="seg"><button class="on">Français</button><button disabled>English (bientôt)</button></div>
+ <button class="btn alt" style="width:100%;margin-top:6px" onclick="resetAll()">Réinitialiser mes données</button>
+</div></div>
+<div id="toast" role="status"></div>
+<nav id="nav"></nav>
+
 <script>
-const CATS={bouge:['Ça bouge','🔥','#f0562f'],creatif:['Créatif','🎨','#9b4dff'],gourmand:['Gourmand','🍷','#d6246e'],calme:['Cocooning','😴','#2f8fe6'],culture:['Culture','🎭','#d99100'],nature:['Nature','🌿','#1fa86f'],fun:['Fun & décalé','😂','#ee6a10']};
-const DEF={
-bouge:["Escape game (en extérieur ou en VR)","Laser game ou paintball : l'un contre l'autre","Trampoline park ou accrobranche","Karting ou bubble foot","Initiation à l'escalade en salle de bloc","Cours de danse : salsa, bachata, rock, tango","Patinoire ou roller le long d'un canal","Paddle, kayak ou course de pédalos avec pari","Balade en tandem + pique-nique","Tir à l'arc ou lancer de hache","Course d'orientation en forêt","Minigolf","Bowling ou billard avec gages","Via ferrata ou saut en parachute"],
-creatif:["Atelier poterie (façon Ghost, mais en rigolant)","Cours de cuisine : pâtisserie, chocolat, sushi","Atelier parfum, bougie ou bijoux","Peinture et vin","Gravure sur cuir, soufflage de verre ou forge","Créer un jeu de société maison","Atelier cocktails : inventer sa recette","Customiser des vêtements ou des sneakers"],
-gourmand:["Dégustation : vin, fromage, chocolat, whisky, thé","Food tour : un plat par resto","Pique-nique chic avec panier","Restaurant dans le noir","Brunch autour du monde : un pays par plat","Concours de cuisine : même panier, chacun son plat","Cueillette de fruits, champignons ou huîtres","Marché + cuisine improvisée","Dîner insolite : bateau, tramway, bulle, cabane"],
-calme:["Spa, hammam ou bains nordiques","Massage en duo","Nuit en cabane, yourte ou bulle sous les étoiles","Ciné maison à thème (films de votre année de naissance)","Cinéma en plein air ou drive-in","Observer les étoiles ou aller au planétarium","Jeux vidéo coop : It Takes Two, Overcooked","Puzzle de 1000 pièces, playlist et thé","Lire un livre à voix haute à tour de rôle","Karaoké privé","Sieste en hamac puis café"],
-culture:["Théâtre d'impro ou stand-up dans un petit bar","Concert intimiste, jazz club ou opéra","Musée de nuit ou musée insolite","Exposition immersive","Visite guidée décalée : catacombes, street art, Paris by night","Chasse au trésor urbaine ou murder party","Cirque, magie ou comédie musicale","Château ou jardin (Versailles)","Brocante : l'objet le plus bizarre pour moins de 5 €"],
-nature:["Rando au lever ou coucher du soleil","Balade à cheval ou en calèche","Montgolfière","Bivouac ou camping sauvage","Baignade en lac ou plage hors saison","Ferme pédagogique ou câlins avec des alpagas","Week-end surprise : destination tirée au sort à 2h de route","Feu de camp avec marshmallows"],
-fun:["Défi photo : recréer des photos de couples célèbres","Refaire exactement votre premier rendez-vous","Date à l'aveugle : chacun prépare une surprise","Touristes dans votre propre ville","Blind test à deux","Tournoi : fléchettes, ping-pong, baby-foot, Mario Kart","Soirée « on s'habille bizarre » et on sort","Capsule temporelle : des lettres à ouvrir dans un an","Défi 5 € : le cadeau le plus drôle","Dîner des 36 questions pour tomber amoureux","Fête foraine : auto-tamponneuses et barbe à papa","Apprendre un truc ensemble : jonglage, magie, japonais"]};
-const KEY='datemasters_v1',PK='dm_pref',SK='dm_stats';
-let ideas=[],filter='all',current=null,busy=false,pref={cats:[]},stats={draws:0,legend:0,done:0,pity:0};
-const $=id=>document.getElementById(id);
-function rd(k,d){try{const r=localStorage.getItem(k);return r?Object.assign(d,JSON.parse(r)):d}catch(e){return d}}
-function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function load(){pref=rd(PK,pref);stats=rd(SK,stats);if(!Array.isArray(pref.cats))pref.cats=[];
- try{const r=localStorage.getItem(KEY);if(r){const a=JSON.parse(r);if(Array.isArray(a)&&a.every(x=>x&&typeof x.t==='string')){ideas=a;return}}}catch(e){}
- ideas=[];let n=0;for(const c in DEF)DEF[c].forEach(t=>ideas.push({id:'d'+n++,t,c,done:false}))}
-function save(){wr(KEY,ideas)}
-function renderStats(){$('stats').innerHTML=[['🎴',stats.draws,'Tirages'],['⭐',stats.legend,'Légendaires'],['✅',stats.done,'Dates faits']].map(([e,n,l])=>'<div class="stat"><b>'+n+'</b><span>'+e+' '+l+'</span></div>').join('')}
-function updCount(){const left=ideas.filter(i=>!i.done).length;$('count').textContent=left+' idée'+(left>1?'s':'')+' à tenter';renderStats()}
-let tt;function toast(msg,label,fn){const t=$('toast');t.innerHTML='';const m=document.createElement('span');m.textContent=msg;t.appendChild(m);
- if(label){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{fn();t.classList.remove('on')};t.appendChild(b)}
- t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),label?5000:2600)}
-async function shareText(text,url){try{if(navigator.share){await navigator.share(url?{title:'Date Masters',text,url}:{text});return}}catch(e){if(e&&e.name==='AbortError')return}
- const full=url?text+' '+url:text;try{await navigator.clipboard.writeText(full);toast('Copié dans le presse-papiers 📋')}catch(e){prompt('Copie ce texte :',full)}}
-const enc=a=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a))));
-const dec=c=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c),ch=>ch.charCodeAt(0))));
-function mergeCode(raw){try{let c=raw.trim();const k=c.indexOf('#import=');if(k>=0)c=c.slice(k+8);c=decodeURIComponent(c);const arr=dec(c);if(!Array.isArray(arr))return -1;
- const have=new Set(ideas.map(i=>i.t.toLowerCase()));let n=0;
- arr.forEach(x=>{let t=x&&x[0];if(typeof t!=='string'||!t.trim())return;t=t.trim().slice(0,90);if(have.has(t.toLowerCase()))return;have.add(t.toLowerCase());ideas.unshift({id:'u'+Date.now()+'_'+n,t,c:CATS[x[1]]?x[1]:'fun',done:false});n++});
- save();updCount();renderList();return n}catch(e){return -1}}
-
-/* nav */
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
- if(b.dataset.v==='coll')renderList()});
-
-/* booster */
-const pack=$('pack'),card=$('card');
-function resetStage(){card.className='card';card.removeAttribute('data-r');untilt();pack.className='pack';pack.style.removeProperty('--dur');$('rays').classList.remove('on');$('flash').classList.remove('go');$('actions').innerHTML='';$('hint').textContent='Touche le booster pour l\'ouvrir';busy=false}
-const RAR=[
- {n:'Commune',rc:'#c9a0ff',g:'rgba(160,100,255,.5)',sp:26,dur:1100,q:3,fc:'#d8c0ff'},
- {n:'Rare',rc:'#4aa8ff',g:'rgba(70,170,255,.6)',sp:40,dur:1250,q:6,fc:'#9fd2ff'},
- {n:'Épique',rc:'#e056ff',g:'rgba(225,90,255,.7)',sp:60,dur:1450,q:9,fc:'#f2a6ff'},
- {n:'Légendaire',rc:'#ffc940',g:'rgba(255,205,70,.75)',sp:90,dur:1700,q:13,fc:'#ffe9a0'}];
-const roll=()=>{const r=Math.random();return r<.55?0:r<.82?1:r<.95?2:3};
-let wake=null;
-const sleep=ms=>new Promise(r=>{const t=setTimeout(go,ms);function go(){clearTimeout(t);wake=null;r()}wake=go});
-let AC=null,snd=true;try{snd=localStorage.getItem('dm_snd')!=='0'}catch(e){}
-function tone(f,t0,d,type,v,f2){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
-function chime(n){[523,659,784,1047,1319].slice(0,n).forEach((f,i)=>tone(f,i*.09,.55,'triangle',.09))}
-function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-$('snd').textContent=snd?'🔊':'🔇';
-$('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'🔊':'🔇';try{localStorage.setItem('dm_snd',snd?'1':'0')}catch(e){}};
-function sparks(R,col,n){const st=$('stage'),pal=[R.rc,'#fff','#ffd35c',col];for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.random()*6.28,d=90+Math.random()*190,z=5+Math.random()*9;
- s.className='spark';s.style.cssText='width:'+z+'px;height:'+z+'px;background:'+pal[i%4]+';--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d-30)+'px;--r:'+(Math.random()*720-360)+'deg';st.appendChild(s);setTimeout(()=>s.remove(),1200)}}
-function rings(){for(let i=0;i<2;i++)setTimeout(()=>{const r=document.createElement('div');r.className='ring';$('stage').appendChild(r);setTimeout(()=>r.remove(),950)},i*180)}
-function quake(q){const a=$('app');a.style.setProperty('--q',q+'px');a.classList.remove('quake');void a.offsetWidth;a.classList.add('quake');setTimeout(()=>a.classList.remove('quake'),600)}
-function boom(R){const f=$('flash');f.style.setProperty('--fc',R.fc);f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
-async function open(){
- if(busy)return;
- const scope=ideas.filter(i=>!pref.cats.length||pref.cats.includes(i.c));
- if(!scope.length){$('hint').textContent=ideas.length?'Aucune idée dans cette catégorie':'Ajoute d\'abord des idées dans « Mes idées »';return}
- let pool=scope.filter(i=>!i.done);
- if(!pool.length){scope.forEach(i=>{i.done=false;delete i.doneAt});save();updCount();pool=scope;toast('Tout est fait ici ! Compteurs remis à zéro 🎉')}
- busy=true;current=pool[Math.floor(Math.random()*pool.length)];
- let rr=roll();if(stats.pity>=9&&rr<2)rr=2;
- stats.draws++;stats.pity=rr>=2?0:stats.pity+1;if(rr===3)stats.legend++;wr(SK,stats);renderStats();
- const R=RAR[rr],[lab,em,col]=CATS[current.c]||CATS.fun,st=$('stage');
- st.style.setProperty('--rc',R.rc);st.style.setProperty('--g',R.g);
- card.dataset.r=rr;card.style.setProperty('--cc',col);
- $('ccat').textContent=lab;$('cem').textContent=em;$('ctxt').textContent=current.t;$('ctxt').style.fontSize=(current.t.length>70?16:current.t.length>48?17.5:19)+'px';$('crar').textContent='★'.repeat(rr+1)+' '+R.n;
- $('hint').textContent='Touche pour passer l\'animation';
- pack.style.setProperty('--dur',R.dur+'ms');pack.classList.add('charge');$('rays').classList.add('on');
- tone(110,0,R.dur/1000,'sawtooth',.05,560);vib([30,60,30,60,40,50,60,40,90]);
- await sleep(R.dur);
- pack.classList.remove('charge');pack.classList.add('tear');
- boom(R);rings();sparks(R,col,R.sp);quake(R.q);tone(90,0,.4,'square',.12,35);vib(rr>2?[200,60,200]:120);
- await sleep(450);
- pack.classList.add('gone');card.classList.add('show');
- await sleep(750);
- card.classList.add('flip');chime(rr+2);
- if(rr>=2){setTimeout(()=>{sparks(R,col,40);rings()},500)}
- if(rr<2)$('rays').classList.remove('on');
- await sleep(900);
- $('hint').textContent=R.n+' ! Ton prochain date est…';
- const msg='💘 Date Masters m\'a tiré une carte '+R.n+' : « '+current.t+' » — ça te dit ?';
- $('actions').innerHTML='<button class="btn alt" id="again">Un autre booster</button><button class="btn" id="ok">On le fait !</button><button class="btn alt sharebtn" id="shareCard" aria-label="Partager la carte">📤</button>';
- $('again').onclick=resetStage;$('shareCard').onclick=()=>shareText(msg);
- $('ok').onclick=()=>{current.done=true;current.doneAt=Date.now();stats.done++;wr(SK,stats);save();updCount();sparks(R,col,30);chime(5);$('hint').textContent='Validé, bon date ! 💘';
-  $('actions').innerHTML='<button class="btn alt" id="again2">Nouveau booster</button><button class="btn alt sharebtn" id="shareCard2" aria-label="Partager">📤</button>';$('again2').onclick=resetStage;$('shareCard2').onclick=()=>shareText(msg)};
-}
-pack.onclick=open;pack.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
-
-/* inclinaison de la carte au doigt */
-function tiltTo(e){if(!card.classList.contains('flip'))return;const b=card.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),y=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height));
- card.style.setProperty('--rx',(.5-y)*30+'deg');card.style.setProperty('--ry',(x-.5)*30+'deg');card.style.setProperty('--mx',x*100+'%');card.style.setProperty('--my',y*100+'%')}
-function untilt(){['--rx','--ry','--mx','--my'].forEach(k=>card.style.removeProperty(k))}
-const stg=$('stage');stg.addEventListener('pointermove',tiltTo);stg.addEventListener('pointerdown',tiltTo);stg.addEventListener('pointerdown',()=>{if(busy&&wake)wake()});stg.addEventListener('pointerleave',untilt);stg.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')untilt()});
-/* étoiles d'ambiance */
-(function(){const w=$('stars');for(let i=0;i<26;i++){const e=document.createElement('i'),z=3+Math.random()*4;e.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+Math.random()*3+'s;animation-duration:'+(2.5+Math.random()*3)+'s';w.appendChild(e)}})();
-
-/* collection */
-function renderChips(){
- const all=[['all','Toutes','#e0357a'],...Object.entries(CATS).map(([k,v])=>[k,v[1]+' '+v[0],v[2]])];
- $('chips').innerHTML='';
- all.forEach(([k,l,c])=>{const b=document.createElement('button');b.className='chip'+(filter===k?' on':'');b.textContent=l;b.style.setProperty('--cc',c);b.onclick=()=>{filter=k;renderChips();renderList()};$('chips').appendChild(b)})}
-function renderList(){
- const ul=$('list');ul.innerHTML='';
- const items=ideas.filter(i=>filter==='all'||i.c===filter);
- if(!items.length){ul.innerHTML='<div class="empty">Rien ici pour l\'instant. Ajoute ta première idée !</div>';return}
- items.forEach(i=>{const li=document.createElement('li');li.className=i.done?'done':'';li.style.setProperty('--cc',(CATS[i.c]||CATS.fun)[2]);
-  li.innerHTML='<span>'+(CATS[i.c]||CATS.fun)[1]+'</span><span class="t" role="button" tabindex="0" title="Toucher pour modifier"></span><button aria-label="Fait / à faire">'+(i.done?'↩️':'✅')+'</button><button aria-label="Supprimer">🗑️</button>';
-  const t=li.querySelector('.t');t.textContent=i.t;
-  if(i.done&&i.doneAt){const sm=document.createElement('small');sm.textContent='Fait le '+new Date(i.doneAt).toLocaleDateString('fr-FR');t.appendChild(sm)}
-  const edit=()=>{const v=prompt('Modifier l\'idée',i.t);if(v&&v.trim()){i.t=v.trim().slice(0,90);save();renderList()}};
-  t.onclick=edit;t.onkeydown=e=>{if(e.key==='Enter')edit()};
-  const [b1,b2]=li.querySelectorAll('button');
-  b1.onclick=()=>{i.done=!i.done;if(i.done){i.doneAt=Date.now();stats.done++}else{delete i.doneAt;stats.done=Math.max(0,stats.done-1)}wr(SK,stats);save();updCount();renderList()};
-  b2.onclick=()=>{const idx=ideas.indexOf(i);ideas.splice(idx,1);save();updCount();renderList();toast('Idée supprimée','Annuler',()=>{ideas.splice(Math.min(idx,ideas.length),0,i);save();updCount();renderList()})};
-  ul.appendChild(li)})}
-function renderMood(){const m=$('mood');m.innerHTML='';
- const mk=(k,l,c,on)=>{const b=document.createElement('button');b.className='chip'+(on?' on':'');b.textContent=l;b.style.setProperty('--cc',c);b.setAttribute('aria-pressed',on);
-  b.onclick=()=>{if(busy)return;pref.cats=k==='all'?[]:pref.cats.includes(k)?pref.cats.filter(x=>x!==k):[...pref.cats,k];wr(PK,pref);renderMood()};m.appendChild(b)};
- mk('all','Tout','#e0357a',!pref.cats.length);Object.entries(CATS).forEach(([k,v])=>mk(k,v[1]+' '+v[0],v[2],pref.cats.includes(k)))}
-$('shareList').onclick=()=>{const mine=ideas.filter(i=>String(i.id).startsWith('u'));if(!mine.length){toast('Ajoute d\'abord tes propres idées pour les partager');return}
- const url=location.href.split('#')[0]+'#import='+encodeURIComponent(enc(mine.map(i=>[i.t,i.c])));
- shareText('💘 Date Masters : '+mine.length+' idée'+(mine.length>1?'s':'')+' de date pour toi !',url)};
-$('importList').onclick=()=>{const v=prompt('Colle ici le lien ou le code reçu :');if(!v)return;const n=mergeCode(v);toast(n<0?'Code invalide 😕':n+' idée'+(n>1?'s':'')+' ajoutée'+(n>1?'s':''))};
-$('resetDone').onclick=()=>{if(!ideas.some(i=>i.done)){toast('Rien à remettre à zéro');return}if(confirm('Remettre toutes les idées comme « à tenter » ?')){ideas.forEach(i=>{i.done=false;delete i.doneAt});save();updCount();renderList()}};
-$('newC').innerHTML=Object.entries(CATS).map(([k,v])=>'<option value="'+k+'">'+v[1]+' '+v[0]+'</option>').join('');
-function add(){const t=$('newT').value.trim();if(!t)return;ideas.unshift({id:'u'+Date.now(),t,c:$('newC').value,done:false});save();updCount();$('newT').value='';filter='all';renderChips();renderList()}
-$('addBtn').onclick=add;$('newT').onkeydown=e=>{if(e.key==='Enter')add()};
-
-load();updCount();renderChips();renderList();renderMood();
-if(location.hash.startsWith('#import=')){const raw=location.hash;history.replaceState(null,'',location.pathname+location.search);
- setTimeout(()=>{if(confirm('Ajouter les idées partagées à ta liste ?')){const n=mergeCode(raw);toast(n<0?'Lien invalide 😕':n+' idée'+(n>1?'s':'')+' ajoutée'+(n>1?'s':''))}},400)}
-
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+var TABS=[["home","🏡","Accueil"],["logement","🏠","Logement"],["sante","🩺","Santé"],["asso","🎉","Asso"],["meet","🤝","Rencontres"],["ia","✨","Assistant"]];
+var CHECK=["Valider mon visa long séjour (ANEF) sous 3 mois","M’inscrire à l’assurance maladie","Trouver un logement et souscrire l’assurance habitation","Ouvrir un compte bancaire","Faire ma demande d’APL à la CAF","Récupérer ma carte étudiante à l’école","Rejoindre une association","Me connecter avec 3 étudiants"];
+var ANN=[["Studio meublé 18 m²","Résidence étudiante · 12 min du campus","720 €/mois"],["Chambre en colocation","Colocation de 3 · Nanterre Université","480 €/mois"],["T1 bis avec balcon","Proche RER A · Courbevoie","810 €/mois"]];
+var ASSOS=[["🌍","Internationale","Culture","Accueil des étudiants étrangers, buddy program et soirées."],["🎭","BDE","Culture","Soirées, week-ends d’intégration, goodies."],["⚽","Sport","Sport","Foot, basket, volley, running et tournois."],["💻","Tech & Innovation","Tech","Hackathons, projets, conférences."],["🎬","Ciné & Photo","Culture","Ciné-club, expos, sorties en ville."],["🤲","Solidarité","Engagement","Maraudes, collectes, actions locales."]];
+var PEOPLE=[["🇧🇷","Ana","Brésil","Portugais, Anglais","Cinéma, football, café","Mobilité"],["🇯🇵","Haruto","Japon","Japonais, Anglais","Tech, jeux vidéo","Mobilité"],["🇫🇷","Léa","France","Français, Anglais","Buddy, randonnée, musique","Buddy"],["🇲🇽","Diego","Mexique","Espagnol, Anglais","Cuisine, sport","Mobilité"],["🇩🇪","Mia","Allemagne","Allemand, Français","Photo, voyages","Mobilité"],["🇫🇷","Thomas","France","Français, Espagnol","Basket, tech","Buddy"]];
+var S={checked:{},joined:{},conn:{},chat:{}},acat="Tous",mf="Tous",cur=null;
+try{var r=localStorage.getItem("wd");if(r)S=JSON.parse(r)}catch(e){}
+function save(){try{localStorage.setItem("wd",JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function go(id){document.querySelectorAll(".sec").forEach(function(s){s.classList.toggle("on",s.id===id)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===id)});window.scrollTo(0,0);try{history.replaceState(null,"","#"+id)}catch(e){}}
+$("nav").innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("");
+function drawCheck(){var n=0;$("check").innerHTML=CHECK.map(function(c,i){var k=!!S.checked[i];if(k)n++;return '<label class="ck"><input type="checkbox" '+(k?"checked":"")+' onchange="tick('+i+')"><span>'+c+'</span></label>'}).join("");$("pbar").style.width=(n/CHECK.length*100)+"%";$("ptxt").textContent=n+" / "+CHECK.length+" étapes terminées"}
+function tick(i){S.checked[i]=!S.checked[i];save();drawCheck();drawNext();if(S.checked[i])toast(["Bien joué ! 👏","Une de moins ✨","Tu avances bien 💪"][i%3])}
+$("annonces").innerHTML=ANN.map(function(a){return '<div class="card row"><div><b>'+a[0]+'</b><div class="mut">'+a[1]+'</div></div><b style="color:var(--ac);white-space:nowrap">'+a[2]+'</b></div>'}).join("");
+function chips(el,list,cur,fn){$(el).innerHTML=list.map(function(x){return '<button class="chip '+(x===cur?"on":"")+'" onclick="'+fn+'(\''+x+'\')">'+x+'</button>'}).join("")}
+function drawAssos(){chips("afilt",["Tous","Culture","Sport","Tech","Engagement"],acat,"setA");$("assos").innerHTML=ASSOS.map(function(a,i){if(acat!=="Tous"&&a[2]!==acat)return"";var j=S.joined[i];return '<div class="card pr"><div class="av">'+a[0]+'</div><div class="b"><b>'+a[1]+'</b><div class="mut">'+a[3]+'</div></div><button class="btn '+(j?"done":"alt")+'" onclick="join('+i+')">'+(j?"Membre ✓":"Rejoindre")+'</button></div>'}).join("")}
+function setA(c){acat=c;drawAssos()}
+function join(i){S.joined[i]=!S.joined[i];save();drawAssos();if(S.joined[i])toast("Bienvenue chez "+ASSOS[i][1]+" ! 🎉")}
+function drawPeople(){chips("mfilt",["Tous","Mobilité","Buddy"],mf,"setM");$("people").innerHTML=PEOPLE.map(function(p,i){if(mf!=="Tous"&&p[5]!==mf)return"";var c=S.conn[i];return '<div class="card pr"><div class="av">'+p[0]+'</div><div class="b"><b>'+p[1]+'</b> <span class="mut">· '+p[2]+' · '+p[5]+'</span> <span class="badge">'+(68+i*6)+'% d’affinités</span><div class="mut">🗣 '+p[3]+'<br>❤️ '+p[4]+'</div></div>'+(c?'<button class="btn" onclick="openChat('+i+')">💬 Message</button>':'<button class="btn alt" onclick="conn('+i+')">Se connecter</button>')+'</div>'}).join("")}
+function setM(c){mf=c;drawPeople()}
+function conn(i){S.conn[i]=true;toast("Tu es connecté·e avec "+PEOPLE[i][1]+" 🎉");S.chat[i]=[["t","Salut ! Ravi(e) de me connecter avec toi 👋"]];save();drawPeople();openChat(i)}
+function openChat(i){cur=i;$("cname").textContent=PEOPLE[i][0]+" "+PEOPLE[i][1];drawMsgs();$("modal").classList.add("on")}
+function closeChat(){$("modal").classList.remove("on")}
+function drawMsgs(){var m=S.chat[cur]||[];$("msgs").innerHTML=m.map(function(x){var d=document.createElement("div");d.className="m"+(x[0]==="me"?" me":"");d.textContent=x[1];return d.outerHTML}).join("");$("msgs").scrollTop=99999}
+var REP=["Super idée ! Tu es disponible quand ?","Haha oui, avec plaisir 😄","Je connais un bon café près du campus, on y va ?","Merci ! N’hésite pas si tu as des questions sur l’école."];
+function send(e){e.preventDefault();var v=$("inp").value.trim();if(!v)return;var k=cur;S.chat[k].push(["me",v]);$("inp").value="";drawMsgs();save();setTimeout(function(){S.chat[k].push(["t",REP[Math.floor(Math.random()*REP.length)]]);save();if(cur===k)drawMsgs()},900)}
+S.coloc=S.coloc||{};var colI=0;
+var HOSTS=[["👩‍🎓","Clara","L3 Marketing","Nanterre Université","420 €","Français, Anglais","Calme, cuisine, ciné","Dès le 5 janv."],["👨‍🎓","Hugo","M1 Ingénierie","La Défense","480 €","Français, Espagnol","Sport, jeux de société","Dès le 12 janv."],["👩‍🎓","Inès","L2 Design","Nanterre Ville","380 €","Français, Arabe, Anglais","Musique, dessin","Dès le 3 janv."],["👨‍🎓","Maxime","M2 Data","Courbevoie","450 €","Français, Allemand","Randonnée, tech","Dès le 8 janv."]];
+var STEPS=["","📨 Demande envoyée","💬 L’hôte a répondu : visio proposée jeudi 18h","✅ Validée par le service logement"];
+function drawCol(){$("hosts").innerHTML=HOSTS.map(function(h,i){var c=S.coloc[i];var b=c?'<div class="steps"><b>'+STEPS[c.st]+'</b><div class="st"><i class="on"></i><i class="'+(c.st>1?"on":"")+'"></i><i class="'+(c.st>2?"on":"")+'"></i></div><div class="mut">'+c.arr+' · '+c.dur+'</div><div style="margin-top:6px;display:flex;gap:8px">'+(c.st<3?'<button class="btn alt" onclick="advCol('+i+')">Avancer (démo)</button>':'')+'<button class="btn alt" onclick="cancelCol('+i+')">Annuler</button></div></div>':'<div class="steps"><button class="btn" onclick="openCol('+i+')">Faire une demande</button></div>';return '<div class="card"><div class="pr"><div class="av">'+h[0]+'</div><div class="b"><b>'+h[1]+'</b> <span class="mut">· '+h[2]+'</span><div class="mut">📍 '+h[3]+' · 💶 '+h[4]+'/mois<br>🗣 '+h[5]+' · ❤️ '+h[6]+'<br>📅 '+h[7]+'</div></div></div>'+b+'</div>'}).join("")}
+function openCol(i){colI=i;$("ctitle").textContent="Demande à "+HOSTS[i][1];$("cmodal").classList.add("on")}
+function closeCol(){$("cmodal").classList.remove("on")}
+function submitCol(e){e.preventDefault();var k=colI;S.coloc[k]={st:1,arr:$("carr").value,dur:$("cdur").value};save();closeCol();drawCol();toast("Demande envoyée à "+HOSTS[k][1]+" 📨");setTimeout(function(){if(S.coloc[k]&&S.coloc[k].st===1){S.coloc[k].st=2;save();drawCol()}},2500)}
+function advCol(i){S.coloc[i].st=Math.min(3,S.coloc[i].st+1);save();drawCol()}
+function cancelCol(i){delete S.coloc[i];save();drawCol()}
+var KB=[["Valider son visa","sante","visa titre sejour anef valider vlsts prefecture papiers renouveler","Avec un <b>VLS-TS</b>, valide ton visa en ligne sur le site ANEF dans les <b>3 mois</b> après ton arrivée. Les étudiants UE/EEE n’ont pas besoin de visa."],["Sécurité sociale et mutuelle","sante","securite sociale assurance maladie mutuelle remboursement ameli ceam carte vitale soigner","Hors UE : inscris-toi à l’assurance maladie étudiante (gratuite). Étudiants UE : utilise ta <b>carte européenne d’assurance maladie</b>. Une mutuelle complète les remboursements."],["Aide au logement APL","logement","apl caf aide allocation loyer financer argent","Fais une simulation sur <b>caf.fr</b> dès que tu as ton bail. Les étudiants étrangers en situation régulière peuvent y avoir droit selon leur titre, leur loyer et leurs ressources."],["Garant et caution","logement","garant caution visale depot garantie dossier proprietaire","Sans garant en France : demande la <b>garantie Visale</b> (gratuite), un service de garant international ou une caution bancaire."],["Trouver un logement","logement","logement chercher residence crous appartement studio loger habiter annonce","Résidences étudiantes privées, CROUS (places limitées), colocation ou résidences partenaires de l’école. Consulte l’onglet Logement."],["Colocation avec un étudiant français","logement","colocation coloc francais volontaire hote buddy partager chambre demande","Tu peux demander à partager le logement d’un étudiant français volontaire : durée 4 à 6 mois, part de loyer 350–480 €, caution d’un mois, charte à signer et validation par le service logement."],["Assurance habitation","logement","assurance habitation obligatoire cles etat lieux","L’assurance habitation est <b>obligatoire</b> : fournis l’attestation à la remise des clés et fais un état des lieux avec photos."],["Compte bancaire","sante","banque compte bancaire rib carte paiement neobanque virement","Prends passeport, justificatif de domicile et certificat de scolarité pour ouvrir un compte. Un RIB français sert au loyer et à l’APL."],["Soutien psychologique","sante","stress deprime seul solitude psy mal anxiete moral triste detresse","Se sentir seul est courant en mobilité. Parle à ton référent ou à un ami. En cas de détresse : <b>3114</b>, gratuit 24h/24."],["Urgences","home","urgence samu police pompier accident danger 112 secours","<b>112</b> urgence européenne, <b>15</b> SAMU, <b>17</b> police, <b>18</b> pompiers."],["Associations","asso","association bde sport club rejoindre soiree evenement amis integration","Internationale, BDE, Sport, Tech & Innovation, Ciné & Photo, Solidarité : rejoins-les depuis l’onglet Asso."],["Contacts de l’école","sante","contact responsable service international referent bureau mail telephone administration ecole","Service des relations internationales : Camille Durand, Bât. A bureau 112 (fictif). Service logement : Julie Martin. Voir l’onglet Santé."],["Médecin et pharmacie","sante","medecin docteur doctolib pharmacie malade rendez soin generaliste","Prends rendez-vous chez un généraliste via Doctolib. La pharmacie (croix verte) conseille gratuitement."],["Transports","home","transport navigo metro rer bus tram train pass abonnement","Pour la région parisienne, un forfait transport étudiant type Imagine R est souvent le plus avantageux (à vérifier sur le site d’Île-de-France Mobilités)."],["Travailler pendant ses études","sante","travail job emploi travailler heures salaire stage","Un étudiant étranger titulaire d’un titre de séjour étudiant peut en général travailler jusqu’à environ 964 h par an (à vérifier selon ton statut)."]];
+var SW="le la les un une des du de et en au aux pour sur dans que qui quoi est ce se ne pas je tu il mon ma mes ton ses comment ou puis peut faut dois quel quelle avec par plus sans mais mon ai suis veux voudrais besoin".split(" ");
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ")}
+function stems(s){return norm(s).split(/\s+/).filter(function(w){return w.length>2&&SW.indexOf(w)<0}).map(function(w){return w.slice(0,5)})}
+function search(q){var t=stems(q);return KB.map(function(e){var k=stems(e[2]),a=stems(e[0]+" "+e[3]),s=0;t.forEach(function(w){if(k.indexOf(w)>=0)s+=3;else if(a.indexOf(w)>=0)s+=1});return{e:e,s:s}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s})}
+var SG=["Comment valider mon visa ?","Je n’ai pas de garant","Comment me soigner ?","Je me sens seul","Puis-je travailler ?"];
+$("sugg").innerHTML=SG.map(function(x){return '<button class="chip" onclick="$(\'q\').value=this.textContent;ask()">'+x+'</button>'}).join("");
+function ask(e){if(e)e.preventDefault();var q=$("q").value.trim();if(!q)return;var u=document.createElement("div");u.className="uq";u.textContent=q;var th=document.createElement("div");th.className="think";var ms=["🔎 Analyse de la question…","📚 Consultation de "+KB.length+" sources…","✍️ Rédaction de la réponse…"],n=0;th.textContent=ms[0];$("ans").innerHTML="";$("ans").appendChild(u);$("ans").appendChild(th);var iv=setInterval(function(){n++;if(n<ms.length)th.textContent=ms[n];else{clearInterval(iv);th.remove();render(q)}},650)}
+function render(q){var r=search(q),c=document.createElement("div");c.className="card";if(!r.length){c.innerHTML='<h3>✨ Je n’ai pas trouvé de réponse précise</h3><p class="mut">Essaie avec d’autres mots, ou contacte le service des relations internationales (Bât. A, bureau 112 – fictif).</p>'}else{var top=r[0],pct=Math.min(98,55+top.s*8),h='<h3>✨ '+top.e[0]+'</h3><p style="margin:0 0 8px">'+top.e[3]+'</p>',src=[top];r.slice(1,3).forEach(function(x){if(x.s>=top.s*0.5){src.push(x);h+='<p class="mut" style="margin:6px 0"><b>À voir aussi – '+x.e[0]+' :</b> '+x.e[3]+'</p>'}});h+='<div class="mut" style="margin-top:8px">Pertinence estimée : '+pct+'% · '+src.length+' source(s) sur '+KB.length+'</div><div class="chips">'+src.map(function(x){return '<button class="chip" onclick="go(\''+x.e[1]+'\')">📂 '+x.e[0]+'</button>'}).join("")+'</div>';c.innerHTML=h}$("ans").appendChild(c)}
+S.set=Object.assign({name:"",theme:"auto",size:0,calm:false,notif:true},S.set||{});
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove("on")},2200)}
+function applySet(){var d=document.documentElement,s=S.set;if(s.theme==="auto")d.removeAttribute("data-theme");else d.setAttribute("data-theme",s.theme);d.style.fontSize=[16,18,20][s.size]+"px";d.classList.toggle("calm",!!s.calm);$("hello").textContent="Bienvenue"+(s.name?" "+s.name:"")+" 👋"}
+function setv(k,v){S.set[k]=v;save();applySet();drawSet()}
+function drawSet(){var T=[["auto","Auto"],["light","☀️ Clair"],["dark","🌙 Sombre"]],Z=["Normal","Grand","Très grand"];$("stheme").innerHTML=T.map(function(t){return '<button class="'+(S.set.theme===t[0]?"on":"")+'" onclick="setv(\'theme\',\''+t[0]+'\')">'+t[1]+'</button>'}).join("");$("ssize").innerHTML=Z.map(function(z,i){return '<button class="'+(S.set.size===i?"on":"")+'" onclick="setv(\'size\','+i+')">'+z+'</button>'}).join("");if($("sname").value!==S.set.name)$("sname").value=S.set.name;$("scalm").checked=!!S.set.calm;$("snot").checked=!!S.set.notif}
+function openSet(){$("smodal").classList.add("on")}
+function closeSet(){$("smodal").classList.remove("on")}
+function resetAll(){try{localStorage.removeItem("wd")}catch(e){}location.reload()}
+function drawNext(){var i=CHECK.findIndex(function(_,k){return !S.checked[k]}),el=$("next");if(i<0){el.innerHTML='<h3>🎉 Tout est en place !</h3><p class="mut" style="margin:0">Tu as fait toutes les étapes. Profite de ton semestre et de ta promo.</p>';return}el.innerHTML='<div class="mut">Ta prochaine petite étape</div><h3 style="margin:2px 0 12px">'+CHECK[i]+'</h3><button class="btn" onclick="tick('+i+')">C’est fait ✓</button> <button class="btn alt" onclick="go(\'ia\')">Besoin d’aide ?</button>'}
+function rsvpDraw(){var b=$("rsvp");b.textContent=S.rsvp?"Inscrit·e ✓":"Je viens";b.className="btn "+(S.rsvp?"done":"alt")}
+function rsvp(){S.rsvp=!S.rsvp;save();rsvpDraw();if(S.rsvp)toast("On t’y attend ! 🍕")}
+drawCheck();drawAssos();drawPeople();drawCol();applySet();drawSet();drawNext();rsvpDraw();
+var h=(location.hash||"").slice(1);go(TABS.some(function(t){return t[0]===h})?h:"home");
 </script>
 </body>
 </html>
